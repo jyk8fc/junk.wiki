@@ -39,9 +39,11 @@ function replaceContentInContainer(matchClass,content) {
     }
 }
 ```
-Changing the Background of Days in FullCalendar[edit]
 
-By combining the two previous sections, you can dynamically change the color of FullCalendar days when dragging external events. Let's say you want to highlight weekend days as red, to tell the user not to drop events on weekends. First find the class of weekend days on the calendar: as of version 1.6.1 they are "fc-day fc-sun" and "fc-day fc-sat". Here is some example code which changes the color:
+## Changing the Background of Days in FullCalendar
+
+By combining the two previous sections, you can dynamically change the color of FullCalendar days when dragging external events. Let's say you want to highlight weekend days as red, to tell the user not to drop events on weekends. First find the class of weekend days on the calendar: as of version 1.6.1 they are `"fc-day fc-sun"` and `"fc-day fc-sat"`. Here is some example code which changes the color:
+```javascript
 function dragStart(_dragElement, ev, ui) {
     replaceContentInContainer("fc-day fc-sun");
     replaceContentInContainer("fc-day fc-sat");
@@ -55,4 +57,5 @@ function replaceContentInContainer(matchClass) {
         }
     }
 }
-Note: this permanently changes the background color of weekends to red. If you only want them red while dragging events, you will have to undo the color change during dragStop().
+```
+* Note: this permanently changes the background color of weekends to red. If you only want them red while dragging events, you will have to undo the color change during dragStop().
