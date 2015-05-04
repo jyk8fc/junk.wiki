@@ -105,11 +105,105 @@ To query for specific documents, specify things within find
 ```
 db.things.find( { name : "King Arthur" } )
 ```
-You can limit the values returned, like:
+You can limit the values returned:
 ```
 db.things.find({name:"King Arthur"}, {mission:1})
 ```
-* Notice that `mission:1` is not `mission:"1"`, the latter would limit missions by content, `1` returns them all. `db.things.findOne()` would find one document, `db.things.find().limit(x)` would limit to `x` number of results.
-To update a collection, we can do...
+* Notice: `mission:1` is not `mission:"1"`, the latter would limit missions by content, `1` returns them all. `db.things.findOne()` would find one document, `db.things.find().limit(x)` would limit to `x` number of results.
+To update a collection:
+```
 db.collection.update(query, update, <upsert>, <multi>)
-The query parameter should be a find() statement. The update parameter specifies the modifications. For example...
+```
+The query parameter should be a find() statement. The update parameter specifies the modifications. For example:
+```
+db.products.update( { item: "book", qty: { $gt: 5 } }, { $set: { x: 6 }, $inc: { y: 5} } )
+ 
+db.bios.update(
+   { _id: 1 },
+   {
+     $set: { 'name.middle': 'Warner' },
+   }
+)
+ 
+db.bios.update(
+   { _id: 3 },
+   { $unset: { birth: 1 } }
+)
+```
+* Notice: set and unset - these will set the parameters if not already in or delete fields if they exist, respectively.
+Finally, to delete things, we must use the remove() statements:
+```
+db.collection.remove(<query>,<justOne>)
+```
+You can also use drop() to delete a whole bunch of things at once.
+Here we delete things that match a condition, names with a field name first that start with A:
+```
+db.bios.remove( { 'name.first' : /^A/ } )
+```
+To remove a single document, specify `<justOne>` as `true`, or `1`. If there's no query, the `remove()` statement deletes all documents from a collection. However, `drop()` will actually delete the collection.
+
+## SQL vs MondoDB: Examples of Differences
+
+Create Table:
+* Tables in SQL must be explicitly created:
+```sql
+CREATE TABLE foos (
+    id MEDIUMINT NOT NULL AUTO_INCREMENT,
+    foo INT,
+    bar VARCHAR(30),
+    PRIMARY KEY (id)
+)
+```
+* A collection in MongoDB can be implicitly created upon the first insert:
+```
+db.foos.insert( {
+    foo: 123456,
+    bar: "abc123",
+ } )
+```
+* They can also be explicitly created:
+```
+db.createCollection("foos")
+```
+
+Insert Record:
+* SQL
+```sql
+SELECT *
+FROM foos
+WHERE bar = "abc123"
+```
+* MondoDB
+```
+db.foos.find(
+    { bar: "abc123" }
+)
+```
+
+Update Record:
+* SQL
+```sql
+UPDATE foos
+SET bar = "xyz789"
+WHERE foo > 10
+```
+* MondoDB
+```
+db.foos.update(
+   { foo: { $gt: 10 } },
+   { $set: { bar: "xyz789" } },
+   { multi: true }
+)
+```
+
+Delete Record:
+* SQL
+```sql
+DELETE FROM foos
+WHERE bar = "xyz789"
+```
+* MondoDB
+```
+db.foos.remove( { bar: "xyz789" } )
+```
+
