@@ -207,3 +207,39 @@ WHERE bar = "xyz789"
 db.foos.remove( { bar: "xyz789" } )
 ```
 
+## MongoDB and CakePHP
+
+Now how do we actually use MongoDB with CakePHP? CakePHP is defaulted to use mySQL-like databases, so we'll need to change a few things.
+First, download the MongoDB datasource. Yasushi Ichikawa has already put together a nice one for your use [here](https://github.com/ichikaway/cakephp-mongodb/)
+Clone the repository into your plugins. Change the `database.php` file, adding:
+```php
+var $mongo = array(
+    'datasource' => 'mongodb.mongodbSource',
+    'database' => 'my_test',
+    'host' => 'localhost',
+    'port' => 27017
+);
+```
+You can connect your model to the MongoDB-ified database.php with something like this:
+```php
+class Foo extends AppModel {
+    var $name = 'foo';
+    var $primaryKey = '_id';
+    var $useDbConfig = 'mongo';
+ 
+    function schema() {
+        $this->_schema = array(
+            '_id' => array('type' => 'integer', 'primary' => true, 'length' => 40),
+            'name' => array('type' => 'string'),
+        );
+        return $this->_schema;
+    }
+}
+```
+`var $useTable = false;` should be set initially before creating a new record to avoid CakePHP from throwing a fit.
+
+## Useful Links
+[Wikipedia for MongoDB](http://en.wikipedia.org/wiki/Mongodb)
+[MongoDB](http://www.mongodb.org/)
+[MongoDB tutorial](http://docs.mongodb.org/manual/tutorial/getting-started/)
+[MongoDB datasource for CakePHP](https://github.com/ichikaway/cakephp-mongodb/)
