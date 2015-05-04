@@ -1,9 +1,7 @@
 MongoDB and CakePHP
 ===================
 Originally By Peter Le
-
 Updated By Sarina Padilla
-
 Converted to Markdown by Jonathan Kim
 
 ## Introduction
