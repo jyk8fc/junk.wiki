@@ -15,10 +15,17 @@ This tutorial will get you started with MongoDB, an alternative to mySQL. We'll 
 MongoDB is an open source document-oriented database system in the NoSQL category of database systems. This means consistency is lower in order to have better horizontal scaling and availability. This makes NoSQL database systems great for key-value storage. MongoDB and other NoSQL systems are often used for "big data" systems where relationships aren't as important. Keep this in mind when designing a CakePHP application -- MongoDB might not be needed. It stores things in a JSON-like fashion, making it relatively readable.
 
 Instead of something like this in mySQL...
-| Name | Age |
-|------|-----|
-| Paul | 25  |
-| Harris | 21 |
+| Name   | Age |   |   |   |
+|--------|-----|---|---|---|
+| Paul   | 25  |   |   |   |
+| Harris | 21  |   |   |   |
+|        |     |   |   |   |
+|        |     |   |   |   |
+|        |     |   |   |   |
+|        |     |   |   |   |
+|        |     |   |   |   |
+|        |     |   |   |   |
+|        |     |   |   |   |
 
 We can have something like this:
 ```
