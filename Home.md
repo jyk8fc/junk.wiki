@@ -1,7 +1,9 @@
 MongoDB and CakePHP
 ===================
 Originally By Peter Le
+
 Updated By Sarina Padilla
+
 Converted to Markdown by Jonathan Kim
 
 ## Introduction
@@ -34,3 +36,5 @@ We can have something like this:
     "Age": "21"
 }
 ```
+
+MongoDB supports a number of types including sub-documents (document-inception), arrays, and binary data. From Wikipedia,
