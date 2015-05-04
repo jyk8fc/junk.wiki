@@ -16,10 +16,10 @@ MongoDB is an open source document-oriented database system in the NoSQL categor
 
 Instead of something like this in mySQL...
 
-| Tutorial title | Original author(s) |
-|----------------|--------------------|
-| [ActiveAdmin][3] |  Lenny Li |
-| [Adding custom fields to a Rails model and interfacing with ActiveAdmin][4] |  Kiet Tran |
+| Name | Age |
+|------|-----|
+| Paul | 25 |
+| Harris | 21 |
 
 
 We can have something like this:
