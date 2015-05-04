@@ -17,7 +17,7 @@ MongoDB is an open source document-oriented database system in the NoSQL categor
 Instead of something like this in mySQL...
 | Name | Age |
 |------|-----|
-| Paul | 25 |
+| Paul | 25  |
 | Harris | 21 |
 
 We can have something like this:
