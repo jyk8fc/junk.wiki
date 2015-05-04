@@ -1,9 +1,7 @@
 MongoDB and CakePHP
 ===================
 Originally By Peter Le
-
 Updated By Sarina Padilla
-
 Converted to Markdown by Jonathan Kim
 
 ## Introduction
@@ -239,7 +237,7 @@ class Foo extends AppModel {
 `var $useTable = false;` should be set initially before creating a new record to avoid CakePHP from throwing a fit.
 
 ## Useful Links
-[Wikipedia for MongoDB](http://en.wikipedia.org/wiki/Mongodb)
-[MongoDB](http://www.mongodb.org/)
-[MongoDB tutorial](http://docs.mongodb.org/manual/tutorial/getting-started/)
-[MongoDB datasource for CakePHP](https://github.com/ichikaway/cakephp-mongodb/)
+* [Wikipedia for MongoDB](http://en.wikipedia.org/wiki/Mongodb)
+* [MongoDB](http://www.mongodb.org/)
+* [MongoDB tutorial](http://docs.mongodb.org/manual/tutorial/getting-started/)
+* [MongoDB datasource for CakePHP](https://github.com/ichikaway/cakephp-mongodb/)
